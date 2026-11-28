@@ -1,0 +1,6 @@
+{
+    "name": "registro-alumnos",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Modulo de registro de alumnos mediante un diccionario Map"
+}

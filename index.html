@@ -1,0 +1,133 @@
+<!-- Autor: Carlos Luna Sánchez -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Escolar UTTEC - Equipo 5 (Alumnos)</title>
+    <link rel="stylesheet" href="./bootstrap.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container flex-wrap gap-2">
+        <span class="navbar-brand mb-0 h1">Control Escolar UTTEC — Equipo 5</span>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+            <div class="form-check form-switch text-light mb-0 me-2">
+                <input class="form-check-input" type="checkbox" id="chkEnviarServicio" checked disabled>
+                <label class="form-check-label small" for="chkEnviarServicio">
+                    Enviar a {BASE}/solicitudes
+                </label>
+            </div>
+            <button type="button" id="btnCargarRemoto" class="btn btn-outline-info btn-sm">
+                Leer GET /alumnos
+            </button>
+            <button type="button" id="btnCargarEjemplos" class="btn btn-outline-light btn-sm">
+                Cargar ejemplos locales
+            </button>
+            <button type="button" id="btnReintentarPendientes" class="btn btn-outline-warning btn-sm d-none">
+                Reintentar pendientes (<span id="contadorPendientes">0</span>)
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white fw-bold">
+                    Alta / Cambio de Alumno (RN-C01 / RN-C02 / RN-C08)
+                </div>
+                <div class="card-body">
+                    <div id="alertaRegistro"></div>
+                    <form id="formRegistro">
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold">Matrícula (10 dígitos)</label>
+                            <input type="text" id="matricula" class="form-control" maxlength="10" placeholder="2526160001" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold">Nombre completo</label>
+                            <input type="text" id="nombre" class="form-control" placeholder="Ej. Ana Pérez López" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold">Fecha de nacimiento (AAAA-MM-DD)</label>
+                            <input type="date" id="fechaNacimiento" class="form-control" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Carrera</label>
+                                <select id="carrera" class="form-select" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold">Grupo</label>
+                                <select id="grupo" class="form-select" required>
+                                    <option value="">Selecciona carrera...</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar alumno</button>
+                            <button type="button" id="btnCancelarEdicion" class="btn btn-secondary d-none">Cancelar edición</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white fw-bold">
+                    Búsqueda Binaria por Matrícula (HU-C02)
+                </div>
+                <div class="card-body">
+                    <form id="formBusqueda" class="input-group mb-3">
+                        <input type="text" id="inputBuscarMatricula" class="form-control" maxlength="10" placeholder="10 dígitos...">
+                        <button class="btn btn-outline-dark" type="submit">Buscar</button>
+                    </form>
+                    <div id="resultadoBusqueda"></div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold">
+                    Alumnos por Carrera (Recorrido HU-C03)
+                </div>
+                <ul class="list-group list-group-flush small" id="resumenCarreras"></ul>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white fw-bold">
+                    Alumnos registrados (Ordenados por matrícula)
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Matrícula</th>
+                                <th>Nombre</th>
+                                <th>Nacimiento</th>
+                                <th>Carrera</th>
+                                <th>Grupo</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaAlumnos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-white fw-bold">
+                    Jerarquía Institucional — Árbol UTTEC (HU-C03)
+                </div>
+                <div class="card-body font-monospace small" id="contenedorArbol"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
